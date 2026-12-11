@@ -157,12 +157,16 @@ var errUpdatesNotConfigured = errors.New("updates are not configured: no feed UR
 
 func newFeedProvider(cfg *settingsStore) *feedProvider { return &feedProvider{cfg: cfg} }
 
-// feedURL returns the feed and whether the environment variable set it.
+// feedURL returns the feed and whether the environment variable set it. An empty
+// saved feed (older settings files) falls back to the built-in default.
 func feedURL(cfg *settingsStore) (string, bool) {
 	if v := strings.TrimSpace(os.Getenv("LADILALA_UPDATE_URL")); v != "" {
 		return v, true
 	}
-	return strings.TrimSpace(cfg.Get().Update.FeedURL), false
+	if v := strings.TrimSpace(cfg.Get().Update.FeedURL); v != "" {
+		return v, false
+	}
+	return defaultFeedURL, false
 }
 
 func (p *feedProvider) Name() string { return "endpoint" }

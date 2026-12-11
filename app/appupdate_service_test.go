@@ -87,27 +87,19 @@ func waitPhase(t *testing.T, s *AppUpdateService, phase string) AppUpdateState {
 	return st
 }
 
-func TestAppUpdateNotConfigured(t *testing.T) {
-	s, f := newUpdateFixture(t, "")
+func TestAppUpdateEmptyFeedFallsBackToDefault(t *testing.T) {
+	s, _ := newUpdateFixture(t, "")
 	st, _ := s.GetAppUpdateState(context.Background())
-	if st.Configured || st.Phase != phaseIdle || st.Current != "1.0.0" {
+	if !st.Configured || st.Phase != phaseIdle || st.Current != "1.0.0" {
 		t.Fatalf("state %+v", st)
 	}
-	if _, err := s.CheckAppUpdate(context.Background(), true); !isCode(err, "update.notConfigured") {
-		t.Fatalf("check without a feed: %v", err)
+	if url, env := feedURL(s.cfg); url != defaultFeedURL || env {
+		t.Errorf("feed %q env %v, want the default", url, env)
 	}
-	if f.checks != 0 {
-		t.Error("the updater was called without a feed")
-	}
-	// The environment variable configures the feed.
+	// The environment variable still wins.
 	t.Setenv("LADILALA_UPDATE_URL", "http://127.0.0.1:9/m.json")
 	if st, _ = s.GetAppUpdateState(context.Background()); !st.Configured || !st.FeedFromEnv || st.FeedURL != "http://127.0.0.1:9/m.json" {
 		t.Errorf("env feed %+v", st)
-	}
-	// The provider has no feed to call.
-	t.Setenv("LADILALA_UPDATE_URL", "")
-	if _, err := newFeedProvider(s.cfg).Check(context.Background(), updater.CheckRequest{CurrentVersion: "1.0.0"}); !errors.Is(err, errUpdatesNotConfigured) {
-		t.Errorf("provider: %v", err)
 	}
 }
 
