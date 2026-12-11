@@ -127,6 +127,9 @@ func toRecordWarning(w recorder.Warning) RecordWarning {
 // record.warning. It returns the record ID.
 func (s *MacroService) StartRecording(ctx context.Context, in StartRecordingInput) (string, error) {
 	u, err := url.Parse(strings.TrimSpace(in.StartURL))
+	if err == nil && strings.EqualFold(u.Scheme, "file") {
+		return "", apiErr("invalid", "local file:// pages cannot be recorded: serve the page over http or https (for example localhost)", "problems", []ProblemDTO{{Path: "startUrl", Msg: "file:// is not supported; use an http or https address such as http://localhost:8080"}})
+	}
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		return "", apiErr("invalid", "the start URL must be http or https", "problems", []ProblemDTO{{Path: "startUrl", Msg: "must be an http or https URL"}})
 	}

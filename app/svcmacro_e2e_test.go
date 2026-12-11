@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"runtime"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -191,6 +192,9 @@ func TestE2ERecordingService(t *testing.T) {
 	}
 	if _, err := env.macros.StartRecording(ctx, StartRecordingInput{ProfileID: prof.ID, StartURL: "file:///etc/passwd"}); apiCode(t, err) != "invalid" {
 		t.Errorf("a non-http start URL must be refused: %v", err)
+	}
+	if _, err := env.macros.StartRecording(ctx, StartRecordingInput{ProfileID: prof.ID, StartURL: "file:///C:/page.html"}); apiCode(t, err) != "invalid" || !strings.Contains(err.Error(), "file://") {
+		t.Errorf("a file:// start URL must be refused with an explicit file:// message: %v", err)
 	}
 }
 

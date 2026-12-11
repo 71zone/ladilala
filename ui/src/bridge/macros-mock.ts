@@ -262,7 +262,7 @@ const emitState = (r: Rec) => bus.emit('record.state', { recordId: r.id, state: 
 
 export async function startRecording(input: StartRecordingInput): Promise<string> {
   const origin = originOf(input.startUrl)
-  if (!origin) throw invalid([{ path: 'startUrl', msg: 'must be an http or https URL' }])
+  if (!origin) throw invalid([{ path: 'startUrl', msg: /^file:/i.test(input.startUrl.trim()) ? 'file:// is not supported; use an http or https address such as http://localhost:8080' : 'must be an http or https URL' }])
   const m = emptyMacro()
   m.id = 'draft'
   m.name = input.name.trim()
