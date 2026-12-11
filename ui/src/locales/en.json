@@ -854,7 +854,7 @@
     "feedEnv": "Set by LADILALA_UPDATE_URL for this start",
     "feedSub": "The address of the update list. Empty means updates are off.",
     "feedPlaceholder": "https://",
-    "notConfiguredSub": "No update feed is set, so Ladilala cannot check for updates."
+    "notConfiguredSub": "The update feed field is empty, so Ladilala cannot check for updates. Enter a feed URL (default https://ladilala.71.zone/manifest.json) or download the new version from GitHub Releases."
   },
   "appUpdate": {
     "channel": {

@@ -854,7 +854,7 @@
     "feedEnv": "Đặt bởi LADILALA_UPDATE_URL cho lần chạy này",
     "feedSub": "Địa chỉ danh sách cập nhật. Để trống là tắt cập nhật.",
     "feedPlaceholder": "https://",
-    "notConfiguredSub": "Chưa đặt nguồn cập nhật nên Ladilala không kiểm tra cập nhật được."
+    "notConfiguredSub": "Ô nguồn cập nhật đang trống nên Ladilala không kiểm tra cập nhật được. Điền URL nguồn (mặc định https://ladilala.71.zone/manifest.json) hoặc tải bản mới từ GitHub Releases."
   },
   "appUpdate": {
     "channel": {
