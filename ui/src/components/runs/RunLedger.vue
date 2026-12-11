@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import Segmented from '@/components/mac/Segmented.vue'
 import { fmtNum } from '@/format'
 import { listRows, type LedgerRow, type RowState } from '@/bridge/runs'
+import { ledgerSettled } from '@/lib/ledgerSettled'
 import { rowTone } from './util'
 
 // The per-row ledger. Only the rows in view are fetched, 100 at a time, so a
@@ -64,7 +65,7 @@ function reset() {
   void load(0, gen)
 }
 // A refresh keeps the old rows on screen and swaps each page when its new data arrives.
-const refresh = useDebounceFn(() => {
+function reload() {
   const g = ++gen
   loading.clear()
   const pages = new Set<number>([0])
@@ -72,10 +73,11 @@ const refresh = useDebounceFn(() => {
   const keep = cache.value
   cache.value = Object.fromEntries([...pages].filter(p => keep[p]).map(p => [p, keep[p]]))
   pages.forEach(p => void load(p, g))
-}, 800, { maxWait: 1500 })
+}
+const refresh = useDebounceFn(reload, 800, { maxWait: 1500 })
 
 watch([filter, () => props.runId], reset)
-watch(() => props.stamp, () => refresh())
+watch(() => props.stamp, () => (ledgerSettled(props.counts) ? reload() : refresh()))
 watch([first, last, viewH], ensure)
 onMounted(reset)
 onUnmounted(() => { gen++ })
