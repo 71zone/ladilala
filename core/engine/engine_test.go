@@ -603,3 +603,16 @@ func TestRowRangeKeepsSourceIndexes(t *testing.T) {
 		t.Fatalf("rows: %+v", pg)
 	}
 }
+
+func TestDelayIsAppliedAfterEachRow(t *testing.T) {
+	e := newEnv(t, 1)
+	run := e.create(t, 4, RunOptions{DelayMs: 100})
+	start := time.Now()
+	if err := e.svc.StartRun(bg, run.ID); err != nil {
+		t.Fatal(err)
+	}
+	e.waitState(t, run.ID, StateFinished, 10*time.Second)
+	if el := time.Since(start); el < 400*time.Millisecond {
+		t.Fatalf("4 rows with a 100 ms delay finished in %v", el)
+	}
+}
