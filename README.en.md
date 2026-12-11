@@ -41,7 +41,7 @@ Windows may show a SmartScreen warning. The files are not code-signed yet. Two o
 ## Good to know
 
 - Windows 11 is tested. Windows 10 is not.
-- Google Sheets does not work yet. The data-source dialog has a Google Sheets tab, but the connection is not finished and it reports that setup is needed. For now, download the sheet as Excel or CSV and import that file.
+- Google Sheets does not work yet. The data-source dialog shows a disabled Google Sheets tab marked "coming soon". For now, download the sheet as Excel or CSV and import that file.
 - Updates: open Settings to check for a new version. If Settings says "No update feed set", download the new version from the [Releases](https://github.com/71zone/ladilala/releases/latest) page and install it over the old one.
 
 ## For developers
