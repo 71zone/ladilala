@@ -7,6 +7,7 @@ import { useLocale } from '@/composables/useLocale'
 import { fmtPct, fmtSec } from '@/format'
 import Segmented from '@/components/mac/Segmented.vue'
 import { store, runningCount } from './store'
+import { profileBadge } from './lib/navBadge'
 import { sim, SIMS, resetSim, healthIssues } from './engines'
 import { au, AUS, setScenario, indicator } from './appupdate'
 import { inWails } from './bridge/api'
@@ -50,7 +51,7 @@ const simCount = () => Object.values(sim).filter(Boolean).length
           <SidebarGroup class="p-1.5"><SidebarGroupLabel class="h-6 px-1.5 text-xs text-muted-foreground">{{ $t('nav.library') }}</SidebarGroupLabel>
             <SidebarGroupContent><SidebarMenu class="gap-px">
               <SidebarMenuItem v-for="i in lib" :key="i[0]"><SidebarMenuButton as-child :is-active="active(i[0])" class="h-7 rounded-md px-2 data-[active=true]:bg-sidebar-accent data-[active=true]:font-normal"><router-link :to="i[0]"><component :is="i[1]" class="size-4" /><span>{{ $t(i[2]) }}</span></router-link></SidebarMenuButton>
-                <SidebarMenuBadge v-if="i[0] === '/profiles'" class="tabular-nums text-muted-foreground">{{ runningCount }}</SidebarMenuBadge></SidebarMenuItem>
+                <SidebarMenuBadge v-if="i[0] === '/profiles'" class="tabular-nums text-muted-foreground">{{ profileBadge(store.profiles) }}</SidebarMenuBadge></SidebarMenuItem>
             </SidebarMenu></SidebarGroupContent></SidebarGroup>
           <SidebarGroup class="p-1.5"><SidebarGroupLabel class="h-6 px-1.5 text-xs text-muted-foreground">{{ $t('nav.system') }}</SidebarGroupLabel>
             <SidebarGroupContent><SidebarMenu class="gap-px">
