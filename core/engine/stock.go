@@ -139,20 +139,24 @@ func (s *StockLauncher) Launch(ctx context.Context, p profile.Profile) (Browser,
 		cleanup()
 		return nil, err
 	}
-	if _, err := sess.WaitPage(ctx); err != nil { // keep the first tab: closing the last tab ends the browser
+	// Keep the first tab: closing the last tab ends the browser. PlayRow
+	// reuses it so a replay does not show a stale blank tab next to its own.
+	first, err := sess.WaitPage(ctx)
+	if err != nil {
 		_ = sess.Close()
 		cleanup()
 		return nil, err
 	}
-	return &stockBrowser{sess: sess, cleanup: cleanup}, nil
+	return &stockBrowser{sess: sess, cleanup: cleanup, spare: first}, nil
 }
 
 type stockBrowser struct {
 	sess    *driver.StockSession
 	cleanup func()
 
-	mu  sync.Mutex
-	cur *driver.Page
+	mu    sync.Mutex
+	cur   *driver.Page
+	spare *driver.Page // the launch tab while no row is using it
 }
 
 func (b *stockBrowser) Done() <-chan struct{} { return b.sess.Done() }
@@ -170,12 +174,19 @@ func (b *stockBrowser) PlayRow(ctx context.Context, m *macro.Macro, row map[stri
 	if b.died() {
 		return ErrBrowserDied
 	}
-	pg, err := b.sess.NewPage(ctx, "about:blank")
-	if err != nil {
-		if b.died() {
-			return fmt.Errorf("%w: %v", ErrBrowserDied, err)
+	b.mu.Lock()
+	pg := b.spare
+	b.spare = nil
+	b.mu.Unlock()
+	reused := pg != nil
+	if !reused {
+		var err error
+		if pg, err = b.sess.NewPage(ctx, "about:blank"); err != nil {
+			if b.died() {
+				return fmt.Errorf("%w: %v", ErrBrowserDied, err)
+			}
+			return err
 		}
-		return err
 	}
 	b.mu.Lock()
 	b.cur = pg
@@ -186,11 +197,20 @@ func (b *stockBrowser) PlayRow(ctx context.Context, m *macro.Macro, row map[stri
 		b.mu.Unlock()
 		cctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
+		if reused {
+			// Closing the last tab would end the browser: blank it and keep it.
+			if pg.Navigate(cctx, "about:blank") == nil {
+				b.mu.Lock()
+				b.spare = pg
+				b.mu.Unlock()
+				return
+			}
+		}
 		_ = b.sess.Call(cctx, "Target.closeTarget", map[string]any{"targetId": pg.TargetID}, nil)
 	}()
 	p := player.New(b.sess, pg)
 	p.Hooks = h
-	err = p.Run(ctx, m, row)
+	err := p.Run(ctx, m, row)
 	if err != nil && b.died() {
 		return fmt.Errorf("%w: %v", ErrBrowserDied, err)
 	}

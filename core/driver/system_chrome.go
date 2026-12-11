@@ -36,10 +36,10 @@ func (SystemChrome) Args(p profile.Profile, proxyAddr string) ([]string, error) 
 	if err := requireProxy(p, proxyAddr); err != nil {
 		return nil, err
 	}
-	// Chrome sets navigator.webdriver while a debugger is attached unless the
-	// AutomationControlled blink feature is off.
-	args := []string{"--disable-blink-features=AutomationControlled"}
-	args = appendIf(args, "--lang=", p.Fingerprint.Language)
+	// No --disable-blink-features=AutomationControlled: Chrome answers it with
+	// an "unsupported command-line flag" infobar. navigator.webdriver is
+	// forced off over CDP instead (see EmulationSteps).
+	args := appendIf(nil, "--lang=", p.Fingerprint.Language)
 	proxy, err := proxyFlag(proxyAddr)
 	if err != nil {
 		return nil, err
