@@ -28,7 +28,7 @@ type Settings struct {
 
 // UpdateSettings belong to AppUpdateService.
 type UpdateSettings struct {
-	FeedURL        string `json:"feedUrl"` // empty means updates are not configured; the default is defaultFeedURL
+	FeedURL        string `json:"feedUrl"` // empty falls back to defaultFeedURL
 	Channel        string `json:"channel"` // stable | beta | nightly
 	AutoCheck      string `json:"autoCheck"`
 	InstallOnQuit  bool   `json:"installOnQuit"`
