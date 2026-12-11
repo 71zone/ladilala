@@ -15,6 +15,8 @@ import { useI18n } from 'vue-i18n'
 import { fmtNum } from '@/format'
 import { createRun, startRun, type Run } from '@/bridge/runs'
 import { listMacros, listSources, listProfiles, getMapping, type MacroOption, type SourceOption, type ProfileOption, type MappingCheck } from '@/bridge/runs-deps'
+import { settingsApi } from '@/bridge/settings'
+import { runDefaults } from '@/lib/runDefaults'
 import { errText } from './util'
 
 const open = defineModel<boolean>('open', { required: true })
@@ -44,6 +46,11 @@ watch(open, async o => {
   if (!macros.value.some(m => m.id === form.macroId)) form.macroId = macros.value[0]?.id ?? ''
   form.sourceId = defaultSourceId(linkedSource(form.macroId), form.sourceId, sources.value)
   form.picked = form.picked.filter(id => profiles.value.some(p => p.id === id && !p.running))
+  try {
+    const d = runDefaults(await settingsApi.get())
+    form.delayMs = d.delayMs
+    form.concurrency = Math.min(d.concurrency, maxConc.value)
+  } catch { /* keep the previous values */ }
 })
 
 const linkedSource = (macroId: string) => macros.value.find(m => m.id === macroId)?.sourceId ?? ''
