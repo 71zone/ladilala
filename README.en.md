@@ -7,9 +7,9 @@
 Ladilala is a Windows app that does two jobs.
 
 - **Browser profiles.** Each profile is a separate browser with its own proxy, its own identity and its own saved logins. Profiles do not mix.
-- **Web macros.** Record a task once in the browser. Ladilala repeats it for every row of your Excel, CSV, JSON or REST data. Use it to fill forms.
+- **Web macros.** Record a task once in the browser. Ladilala repeats it for every row of your data. The data can be an Excel, CSV or JSON file, or come from a web address (an API, REST style, for people whose service hands out data over the internet). Use it to fill forms.
 
-The app is in Vietnamese by default. English is built in. It updates itself.
+The app is in Vietnamese by default. English is built in.
 
 ## Screenshots
 
@@ -41,7 +41,8 @@ Windows may show a SmartScreen warning. The files are not code-signed yet. Two o
 ## Good to know
 
 - Windows 11 is tested. Windows 10 is not.
-- Google Sheets is not supported yet.
+- Google Sheets does not work yet. The data-source dialog has a Google Sheets tab, but the connection is not finished and it reports that setup is needed. For now, download the sheet as Excel or CSV and import that file.
+- Updates: open Settings to check for a new version. If Settings says "No update feed set", download the new version from the [Releases](https://github.com/71zone/ladilala/releases/latest) page and install it over the old one.
 
 ## For developers
 

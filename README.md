@@ -7,9 +7,9 @@
 Ladilala là ứng dụng Windows làm hai việc.
 
 - **Hồ sơ trình duyệt.** Mỗi hồ sơ là một trình duyệt riêng, có proxy riêng, danh tính riêng và đăng nhập riêng. Các hồ sơ không lẫn vào nhau.
-- **Macro web.** Ghi một thao tác một lần trên trình duyệt. Ladilala lặp lại thao tác đó cho từng dòng dữ liệu Excel, CSV, JSON hoặc REST của bạn. Dùng để điền biểu mẫu.
+- **Macro web.** Ghi một thao tác một lần trên trình duyệt. Ladilala lặp lại thao tác đó cho từng dòng dữ liệu của bạn. Dữ liệu có thể là file Excel, CSV, JSON, hoặc lấy từ một địa chỉ web (API, kiểu REST, dành cho người có dịch vụ cung cấp dữ liệu qua mạng). Dùng để điền biểu mẫu.
 
-Ứng dụng mặc định bằng tiếng Việt. Có sẵn tiếng Anh. Ứng dụng tự cập nhật.
+Ứng dụng mặc định bằng tiếng Việt. Có sẵn tiếng Anh.
 
 ## Hình ảnh
 
@@ -41,7 +41,8 @@ Windows có thể hiện cảnh báo SmartScreen. Các file chưa được ký s
 ## Lưu ý
 
 - Đã thử trên Windows 11. Chưa thử trên Windows 10.
-- Chưa hỗ trợ Google Sheets.
+- Google Sheets chưa dùng được. Hộp thoại nguồn dữ liệu có thẻ Google Sheets, nhưng kết nối chưa xong và sẽ báo cần thiết lập. Cách tạm: tải bảng về dưới dạng Excel hoặc CSV rồi nhập file đó.
+- Cập nhật: vào Cài đặt để kiểm tra bản mới. Nếu Cài đặt báo "Chưa đặt nguồn cập nhật", hãy tải bản mới từ trang [Releases](https://github.com/71zone/ladilala/releases/latest) và cài đè lên bản cũ.
 
 ## Dành cho lập trình viên
 
