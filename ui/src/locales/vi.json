@@ -437,7 +437,7 @@
     "locators": "Bộ định vị (theo thứ tự dự phòng)",
     "value": "Giá trị",
     "expectGuard": "Kỳ vọng và điều kiện",
-    "commitPoint": "Điểm chốt",
+    "commitPoint": "Điểm chốt: bước không hoàn tác được (gửi, thanh toán). Không phải cảnh báo lỗi; bước này không tự thử lại và được bỏ qua khi chạy thử.",
     "guard": "điều kiện",
     "expect": "Kỳ vọng",
     "guardLabel": "Điều kiện",

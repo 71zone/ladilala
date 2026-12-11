@@ -437,7 +437,7 @@
     "locators": "Locators (fallback order)",
     "value": "Value",
     "expectGuard": "Expect and guard",
-    "commitPoint": "Commit point",
+    "commitPoint": "Commit point: irreversible step (submit, send, pay). Not a warning; it is never retried automatically and is skipped in a dry run.",
     "guard": "guard",
     "expect": "Expect",
     "guardLabel": "Guard",
