@@ -9,6 +9,7 @@ import { Switch } from '@/components/ui/switch'
 import Group from '@/components/mac/Group.vue'
 import Row from '@/components/mac/Row.vue'
 import Pick from '@/components/mac/Pick.vue'
+import { defaultSourceId } from '@/lib/defaultSource'
 import { reactive, ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { fmtNum } from '@/format'
@@ -41,8 +42,15 @@ watch(open, async o => {
     return
   }
   if (!macros.value.some(m => m.id === form.macroId)) form.macroId = macros.value[0]?.id ?? ''
-  if (!sources.value.some(s => s.id === form.sourceId)) form.sourceId = sources.value[0]?.id ?? ''
+  form.sourceId = defaultSourceId(linkedSource(form.macroId), form.sourceId, sources.value)
   form.picked = form.picked.filter(id => profiles.value.some(p => p.id === id && !p.running))
+})
+
+const linkedSource = (macroId: string) => macros.value.find(m => m.id === macroId)?.sourceId ?? ''
+// Picking another macro moves the source to that macro's linked one.
+watch(() => form.macroId, id => {
+  const linked = linkedSource(id)
+  if (linked && sources.value.some(s => s.id === linked)) form.sourceId = linked
 })
 
 watch(() => [form.macroId, form.sourceId, open.value] as const, async ([m, s, o]) => {
