@@ -29,7 +29,7 @@ const { t } = useI18n()
 
 type Step = 'source' | 'mapping' | 'check'
 const step = ref<Step>('source')
-const kind = ref<'file' | 'rest' | 'sheets'>('file')
+const kind = ref<'file' | 'rest'>('file')
 const file = reactive(emptyFileInput())
 const rest = reactive(emptyRestInput())
 const headers = ref<{ k: string; v: string }[]>([])
@@ -135,7 +135,7 @@ const issueText = (i: RowIssue) => t('data.issues.' + i.code, { row: i.rowIndex 
       <Alert v-if="error" variant="destructive"><AlertDescription>{{ error }}</AlertDescription></Alert>
       <div class="max-h-[62vh] overflow-auto pr-1">
         <template v-if="step === 'source'">
-          <div class="mb-3"><Segmented v-model="kind" :options="[['file', t('data.kinds.file')], ['rest', t('data.kinds.rest')], ['sheets', t('data.kinds.sheets')]]" @update:model-value="preview = null" /></div>
+          <div class="mb-3"><Segmented v-model="kind" :options="[['file', t('data.kinds.file')], ['rest', t('data.kinds.rest')], ['sheets', t('data.kinds.sheets') + ' (' + t('data.kinds.soon') + ')', true]]" @update:model-value="preview = null" /></div>
           <template v-if="kind === 'file'">
             <Group>
               <Row :label="$t('data.file')" :sub="file.path || $t('data.fileHelp')"><Button variant="outline" :disabled="busy" @click="choose"><FolderOpen class="size-3.5" />{{ $t('data.choose') }}</Button></Row>
@@ -167,8 +167,7 @@ const issueText = (i: RowIssue) => t('data.issues.' + i.code, { row: i.rowIndex 
               <Row :label="$t('data.test')" :sub="$t('data.testHelp')"><Button variant="outline" :disabled="busy || !rest.url.trim()" @click="testRest">{{ $t('data.test') }}</Button></Row>
             </Group>
           </template>
-          <Alert v-else><TriangleAlert /><AlertDescription>{{ $t('data.sheetsNeedsSetup') }}</AlertDescription></Alert>
-          <template v-if="preview && kind !== 'sheets'">
+          <template v-if="preview">
             <div class="mt-3 mb-1.5 flex items-center gap-2 px-1 text-xs text-muted-foreground"><span>{{ $t('data.previewTitle') }}</span><span class="tabular-nums">{{ preview.total < 0 ? $t('data.rowsUnknown') : $t('data.rows', { n: preview.total }, preview.total) }}</span></div>
             <div class="overflow-auto rounded-xl bg-card ring-1 ring-border">
               <Table><TableHeader><TableRow class="hover:bg-transparent"><TableHead v-for="c in preview.columns" :key="c" class="font-mono text-xs">{{ c }}</TableHead></TableRow></TableHeader>
@@ -206,7 +205,7 @@ const issueText = (i: RowIssue) => t('data.issues.' + i.code, { row: i.rowIndex 
         <Button variant="outline" @click="cancel">{{ $t('common.cancel') }}</Button>
         <Button v-if="step === 'check'" variant="outline" :disabled="busy" @click="step = 'mapping'">{{ $t('data.wizard.back') }}</Button>
         <Button v-if="step === 'check'" :disabled="busy || !result" @click="finish">{{ $t('data.wizard.finish') }}</Button>
-        <Button v-else :disabled="step === 'source' ? !canNext || kind === 'sheets' : busy" @click="next">{{ step === 'source' && !props.macroId ? $t('data.wizard.save') : $t('data.wizard.next') }}</Button>
+        <Button v-else :disabled="step === 'source' ? !canNext : busy" @click="next">{{ step === 'source' && !props.macroId ? $t('data.wizard.save') : $t('data.wizard.next') }}</Button>
       </DialogFooter>
     </DialogContent>
   </Dialog>

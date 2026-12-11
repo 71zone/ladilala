@@ -1350,7 +1350,8 @@
     "kinds": {
       "file": "Tệp",
       "rest": "REST",
-      "sheets": "Google Sheets"
+      "sheets": "Google Sheets",
+      "soon": "sắp có"
     },
     "restHelp": "Chỉ dùng yêu cầu GET. Token, mật khẩu và giá trị header được giữ trong kho bí mật, không bao giờ hiện trong danh sách.",
     "url": "URL",
@@ -1381,7 +1382,6 @@
     "addHeader": "Thêm header",
     "test": "Thử",
     "testHelp": "Gửi yêu cầu đầu tiên và hiện các dòng.",
-    "sheetsNeedsSetup": "Google Sheets cần được thiết lập. Hiện chưa dùng được; hãy xuất ra CSV hoặc Excel.",
     "previewTitle": "Xem trước",
     "rowsUnknown": "Chưa biết số dòng",
     "rows": "{n} dòng",

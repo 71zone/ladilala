@@ -41,7 +41,7 @@ Windows có thể hiện cảnh báo SmartScreen. Các file chưa được ký s
 ## Lưu ý
 
 - Đã thử trên Windows 11. Chưa thử trên Windows 10.
-- Google Sheets chưa dùng được. Hộp thoại nguồn dữ liệu có thẻ Google Sheets, nhưng kết nối chưa xong và sẽ báo cần thiết lập. Cách tạm: tải bảng về dưới dạng Excel hoặc CSV rồi nhập file đó.
+- Google Sheets chưa dùng được. Hộp thoại nguồn dữ liệu có thẻ Google Sheets bị khóa, ghi "sắp có". Cách tạm: tải bảng về dưới dạng Excel hoặc CSV rồi nhập file đó.
 - Cập nhật: vào Cài đặt để kiểm tra bản mới. Nếu Cài đặt báo "Chưa đặt nguồn cập nhật", hãy tải bản mới từ trang [Releases](https://github.com/71zone/ladilala/releases/latest) và cài đè lên bản cũ.
 
 ## Dành cho lập trình viên

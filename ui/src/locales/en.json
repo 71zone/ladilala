@@ -1350,7 +1350,8 @@
     "kinds": {
       "file": "File",
       "rest": "REST",
-      "sheets": "Google Sheets"
+      "sheets": "Google Sheets",
+      "soon": "coming soon"
     },
     "restHelp": "GET requests only. The token, the password and the header values are kept in the secret store, never in the list.",
     "url": "URL",
@@ -1381,7 +1382,6 @@
     "addHeader": "Add header",
     "test": "Test",
     "testHelp": "Sends the first request and shows the rows.",
-    "sheetsNeedsSetup": "Google Sheets needs setup. It is not available yet; use a CSV or Excel export for now.",
     "previewTitle": "Preview",
     "rowsUnknown": "Row count unknown",
     "rows": "{n} row | {n} rows",
