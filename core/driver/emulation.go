@@ -13,7 +13,7 @@ import (
 
 // EmulationPlan returns the CDP steps that give a stock browser (SystemChrome)
 // the profile's identity: user agent with client hints, navigator.platform,
-// timezone, locale, hardware threads, and screen size.
+// timezone, locale, hardware threads, screen size, and navigator.webdriver off.
 //
 // CDP emulation is per target, so run the plan on every tab and popup the
 // profile opens, not only the first. Not applied because CDP has no command
@@ -30,7 +30,9 @@ type EmulationStep func(ctx context.Context, s cdp.Session) error
 // EmulationSteps is EmulationPlan without the chromedp types.
 func EmulationSteps(p profile.Profile) []EmulationStep {
 	fp := p.Fingerprint
-	var plan []EmulationStep
+	// A debugger attached through --remote-debugging-* makes Chrome report
+	// navigator.webdriver; this keeps it false without a command-line flag.
+	plan := []EmulationStep{emulate(emulation.SetAutomationOverride, emulation.SetAutomationOverrideParams{Enabled: false})}
 	if fp.UserAgent != "" {
 		plan = append(plan, emulate(emulation.SetUserAgentOverride, userAgentParams(fp)))
 	}

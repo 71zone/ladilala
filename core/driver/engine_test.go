@@ -76,6 +76,9 @@ func TestSystemChromeArgs(t *testing.T) {
 		}
 	}
 	for _, a := range args {
+		if strings.HasPrefix(a, "--disable-blink-features") {
+			t.Errorf("%s makes Chrome show an unsupported-flag infobar", a)
+		}
 		if strings.HasPrefix(a, "--fingerprint") {
 			t.Errorf("stock Chrome must not get %s", a)
 		}
@@ -94,8 +97,8 @@ func TestEmulationPlan(t *testing.T) {
 	p := fpProfile()
 	p.Fingerprint.UserAgent = "Mozilla/5.0 test Chrome/150.0.0.0"
 	p.Fingerprint.ScreenWidth, p.Fingerprint.ScreenHeight = 1920, 1080
-	if n := len(EmulationPlan(p)); n != 5 { // UA, timezone, locale, threads, screen
-		t.Fatalf("plan has %d steps, want 5", n)
+	if n := len(EmulationPlan(p)); n != 6 { // automation, UA, timezone, locale, threads, screen
+		t.Fatalf("plan has %d steps, want 6", n)
 	}
 	if n := len(ScreenPlan(profile.Profile{})); n != 0 {
 		t.Fatalf("empty screen plan has %d steps", n)
