@@ -163,7 +163,7 @@ function onOpen(v: boolean) { if (v) open.value = true; else if (!active.value) 
       <div v-if="phase === 'setup' || phase === 'starting'">
         <Group>
           <Row :label="$t('record.profile')" :sub="picked?.running ? $t('record.profileRunning') : $t('record.profileHelp')"><Pick v-model="f.profileId" :options="profileOpts" :placeholder="loadingProfiles ? $t('record.loading') : $t('record.noProfiles')" /></Row>
-          <Row :label="$t('record.startUrl')" :sub="f.startUrl.length > 8 && !urlOk ? $t('record.urlBad') : $t('record.urlHelp')"><Input v-model="f.startUrl" class="w-72 font-mono text-xs" :aria-invalid="f.startUrl.length > 8 && !urlOk" @keydown.enter="start" /></Row>
+          <Row :label="$t('record.startUrl')" :sub="f.startUrl.length > 8 && !urlOk ? (/^file:/i.test(f.startUrl.trim()) ? $t('record.urlFile') : $t('record.urlBad')) : $t('record.urlHelp')"><Input v-model="f.startUrl" class="w-72 font-mono text-xs" :aria-invalid="f.startUrl.length > 8 && !urlOk" @keydown.enter="start" /></Row>
           <Row :label="$t('record.name')" :sub="$t('record.nameHelp')"><Input v-model="f.name" class="w-72" @keydown.enter="start" /></Row>
         </Group>
         <p class="mt-2 px-1 text-xs text-muted-foreground">{{ $t('ux.record.setupTip', { ph: ph('email') }) }}</p>

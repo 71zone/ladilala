@@ -1447,6 +1447,7 @@
     "startUrl": "Start page",
     "urlHelp": "The page the browser opens first.",
     "urlBad": "Enter a full address that starts with http:// or https://.",
+    "urlFile": "Local file:// pages are not supported. Serve the page over http, for example http://localhost:8080.",
     "name": "Macro name",
     "nameHelp": "You can change it when you save.",
     "defaultName": "Recording {date}",

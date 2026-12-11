@@ -1447,6 +1447,7 @@
     "startUrl": "Trang bắt đầu",
     "urlHelp": "Trang trình duyệt mở đầu tiên.",
     "urlBad": "Nhập địa chỉ đầy đủ, bắt đầu bằng http:// hoặc https://.",
+    "urlFile": "Không hỗ trợ trang file:// cục bộ. Hãy phục vụ trang qua http, ví dụ http://localhost:8080.",
     "name": "Tên macro",
     "nameHelp": "Bạn có thể đổi khi lưu.",
     "defaultName": "Bản ghi {date}",
